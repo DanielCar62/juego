@@ -124,7 +124,7 @@
       display: block;
     }
 
-    /* =============== CUADRÍCULA ADAPTATIVA DE TV (1 A 12 JUGADORES) =============== */
+    /* =============== CUADRÍCULA ADAPTATIVA DE TV (1 A 30 JUGADORES) =============== */
     #tvBoardGrid {
       display: grid;
       gap: clamp(12px, 1.8vw, 24px);
@@ -441,6 +441,472 @@
       pointer-events: none;
       z-index: 60;
     }
+
+    /* =====================================================================
+ * TEMA NAVIDEÑO (SOLO ESTILO — SIN CAMBIAR LÓGICA NI ESTRUCTURA)
+ * ===================================================================== */
+:root {
+  --bg-a: #06140f;
+  --bg-b: #0e261c;
+  --card-bg: rgba(12, 34, 24, 0.90);
+  --card-border: rgba(245, 196, 81, 0.28);
+  --gold: #f5c451;
+  --emerald: #10b981;
+  --rose: #e11d48;
+  --violet: #b91c1c;
+}
+
+/* Fondo pino oscuro con resplandor cálido dorado y rojo navideño */
+html, body {
+  background-color: #06140f;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(220, 38, 38, 0.26) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(245, 196, 81, 0.18) 0%, transparent 40%),
+    radial-gradient(circle at 82% 88%, rgba(16, 185, 129, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 50% 48%, rgba(13, 40, 29, 0.94) 0%, #05110c 100%);
+}
+
+/* Nieve suave animada solo en Inicio y Pantalla TV (sin bloquear toques) */
+#homeView::before,
+#tvView::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(2.5px 2.5px at 18px 34px, rgba(255, 255, 255, 0.95) 50%, transparent 100%),
+    radial-gradient(2px 2px at 110px 92px, rgba(255, 250, 235, 0.85) 50%, transparent 100%),
+    radial-gradient(3px 3px at 215px 46px, rgba(255, 255, 255, 0.75) 50%, transparent 100%),
+    radial-gradient(1.8px 1.8px at 280px 160px, rgba(254, 243, 199, 0.8) 50%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 72px 210px, rgba(255, 255, 255, 0.85) 50%, transparent 100%);
+  background-size: 320px 260px, 260px 220px, 380px 300px, 290px 240px, 340px 280px;
+  animation: xmasSnow 18s linear infinite;
+}
+
+/* Guirnalda discreta de foquitos en el borde superior (Inicio y TV) */
+#homeView::after,
+#tvView::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 9px;
+  pointer-events: none;
+  z-index: 30;
+  background-image:
+    radial-gradient(circle at 12px 4px, #f5c451 2.8px, rgba(245, 196, 81, 0.25) 4.5px, transparent 6px),
+    radial-gradient(circle at 36px 4px, #ef4444 2.8px, rgba(239, 68, 68, 0.28) 4.5px, transparent 6px),
+    radial-gradient(circle at 60px 4px, #10b981 2.8px, rgba(16, 185, 129, 0.28) 4.5px, transparent 6px),
+    radial-gradient(circle at 84px 4px, #fff7ed 2.6px, rgba(255, 247, 237, 0.25) 4.5px, transparent 6px);
+  background-size: 96px 9px;
+  background-repeat: repeat-x;
+  animation: xmasTwinkle 2.8s ease-in-out infinite;
+}
+
+@keyframes xmasSnow {
+  from {
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  }
+  to {
+    background-position: 90px 520px, -70px 440px, 50px 300px, -40px 480px, 60px 280px;
+  }
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 0.95; filter: brightness(1); }
+  50% { opacity: 0.65; filter: brightness(1.3); }
+}
+
+/* Tarjetas de inicio con acabado verde pino y borde dorado */
+.tv-card {
+  background: linear-gradient(160deg, rgba(16, 44, 32, 0.90) 0%, rgba(10, 24, 18, 0.95) 100%);
+  border: 1px solid rgba(245, 196, 81, 0.28);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(254, 243, 199, 0.14);
+}
+
+#homeView h1 {
+  color: #fef3c7;
+  text-shadow: 0 2px 18px rgba(245, 196, 81, 0.32), 0 0 28px rgba(220, 38, 38, 0.22);
+}
+
+/* Botones principales de Inicio: Dorado (TV), Verde acebo (Control), Rojo carmesí (Moderador) */
+#btnCreateTvRoom {
+  background: linear-gradient(135deg, #f5c451 0%, #d97706 100%) !important;
+  color: #1f1404 !important;
+  box-shadow: 0 10px 26px rgba(245, 196, 81, 0.28) !important;
+}
+#btnConnectControl {
+  background: linear-gradient(135deg, #10b981 0%, #047857 100%) !important;
+  color: #041d14 !important;
+  box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28) !important;
+}
+#btnConnectModerator {
+  background: linear-gradient(135deg, #e11d48 0%, #991b1b 100%) !important;
+  color: #fffaf5 !important;
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.30) !important;
+}
+
+/* Título y modal QR en Pantalla TV */
+#tvTitleText {
+  color: #fde68a !important;
+  text-shadow: 0 3px 20px rgba(245, 196, 81, 0.42), 0 0 30px rgba(220, 38, 38, 0.28);
+}
+
+#tvQrModal > div {
+  background: linear-gradient(165deg, #102b20 0%, #0a1a13 100%) !important;
+  border-color: rgba(245, 196, 81, 0.35) !important;
+}
+
+#tvQrRoomCode {
+  color: #fde68a !important;
+}
+
+/* Tarjetas de participantes en TV: verde pino, borde dorado y ganador rojo/dorado */
+.player-card {
+  background: linear-gradient(165deg, rgba(16, 46, 33, 0.92) 0%, rgba(9, 25, 18, 0.96) 100%);
+  border: 1.5px solid rgba(245, 196, 81, 0.26);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(254, 243, 199, 0.12);
+}
+
+.player-card.is-winner {
+  border-color: #f5c451;
+  background: linear-gradient(165deg, rgba(110, 24, 34, 0.94) 0%, rgba(44, 16, 20, 0.96) 100%);
+  box-shadow: 0 0 42px rgba(245, 196, 81, 0.42), 0 18px 42px rgba(0, 0, 0, 0.52);
+}
+
+.player-card.is-eliminated {
+  border-color: rgba(185, 28, 28, 0.50);
+  background: linear-gradient(165deg, rgba(46, 16, 20, 0.88) 0%, rgba(14, 18, 16, 0.94) 100%);
+}
+
+.lifeline-pill {
+  background: rgba(245, 196, 81, 0.16);
+  border-color: rgba(245, 196, 81, 0.55);
+  color: #fef3c7;
+}
+
+/* Vistas Control y Moderador: paleta navideña sobria para máxima legibilidad */
+#controlView,
+#moderatorView {
+  background-color: #06140f !important;
+  background-image:
+    radial-gradient(circle at 100% 0%, rgba(220, 38, 38, 0.14) 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, rgba(16, 185, 129, 0.12) 0%, transparent 42%);
+}
+
+#controlView header,
+#controlView nav,
+#moderatorView header,
+#moderatorView nav {
+  background: rgba(12, 34, 24, 0.96) !important;
+  border-color: rgba(245, 196, 81, 0.24) !important;
+}
+
+#modActivePlayerStrip {
+  background: rgba(68, 16, 24, 0.55) !important;
+  border-color: rgba(245, 196, 81, 0.20) !important;
+}
+
+#controlView .bg-slate-900,
+#moderatorView .bg-slate-900 {
+  background-color: rgba(13, 36, 26, 0.92) !important;
+  border-color: rgba(245, 196, 81, 0.20) !important;
+}
+
+#modQuestionCard {
+  background: linear-gradient(145deg, rgba(16, 43, 31, 0.96) 0%, rgba(72, 17, 26, 0.88) 100%) !important;
+  border-color: rgba(245, 196, 81, 0.45) !important;
+}
+
+#toastBanner {
+  background: rgba(15, 38, 28, 0.96) !important;
+  border-color: rgba(245, 196, 81, 0.42) !important;
+  color: #fef3c7 !important;
+}
+
+/* Respetar preferencia del sistema para reducir movimiento */
+@media (prefers-reduced-motion: reduce) {
+  #homeView::before,
+  #tvView::before,
+  #homeView::after,
+  #tvView::after {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+ * TABLERO 20+ EN 2 COLUMNAS + BARRA COMPACTA DE TURNO (CONSERVA NAVIDAD)
+ * ===================================================================== */
+
+/* Barra compacta de turno actual (un solo renglón arriba) */
+#tvTurnBanner:not(.hidden) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.2vw, 18px);
+  flex-shrink: 0;
+  margin: 0.35rem clamp(0.6rem, 1vw, 1rem) 0;
+  padding: clamp(6px, 0.7vw, 10px) clamp(12px, 1.4vw, 20px);
+  border-radius: 16px;
+  background: linear-gradient(90deg, rgba(110, 24, 34, 0.78) 0%, rgba(16, 46, 33, 0.94) 55%, rgba(12, 34, 24, 0.94) 100%);
+  border: 1.5px solid rgba(245, 196, 81, 0.58);
+  border-left: 6px solid var(--accent, #f5c451);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38);
+  overflow: hidden;
+}
+.tb-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.tb-label {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f5c451;
+  color: #1f1404;
+  font-size: clamp(0.62rem, 0.8vw, 0.78rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tb-name {
+  font-weight: 900;
+  color: #fef3c7;
+  font-size: clamp(1rem, 1.75vw, 1.75rem);
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-stats {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.2vw, 18px);
+  flex-shrink: 0;
+}
+#tvTurnBanner .pc-lives,
+#tvTurnBanner .pc-marks,
+#tvTurnBanner .pc-lifelines {
+  width: auto;
+  min-height: 0;
+  flex-wrap: nowrap;
+  gap: 5px;
+}
+#tvTurnBanner .heart-icon {
+  width: clamp(18px, 1.9vw, 28px);
+  height: clamp(18px, 1.9vw, 28px);
+}
+#tvTurnBanner .mark-badge {
+  width: clamp(18px, 1.85vw, 27px);
+  height: clamp(18px, 1.85vw, 27px);
+}
+#tvTurnBanner .lifeline-pill {
+  padding: 3px 9px;
+  font-size: clamp(0.62rem, 0.78vw, 0.82rem);
+  white-space: nowrap;
+}
+#tvTurnBanner .lifeline-pill span { display: inline; }
+#tvTurnBanner .lifeline-pill svg { width: 13px; height: 13px; }
+
+/* Área del tablero: deja margen abajo para no chocar con la barra QR/Salir */
+#tvBoardScroll {
+  padding: clamp(0.45rem, 0.75vw, 0.8rem) clamp(0.6rem, 1vw, 1rem) 3.15rem !important;
+}
+
+/* Cuadrícula en filas horizontales: 1 col (1–6), 2 cols (7–24), 3 cols (25–30) */
+#tvBoardGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(6px, 0.8vw, 11px) clamp(8px, 1.1vw, 16px) !important;
+  align-items: stretch;
+}
+#tvBoardGrid.tv-grid-1,
+#tvBoardGrid.tv-grid-2,
+#tvBoardGrid.tv-grid-3,
+#tvBoardGrid.tv-grid-4,
+#tvBoardGrid.tv-grid-5,
+#tvBoardGrid.tv-grid-6 {
+  grid-template-columns: minmax(0, min(1100px, 100%));
+  justify-content: center;
+}
+#tvBoardGrid.tv-grid-25,
+#tvBoardGrid.tv-grid-26,
+#tvBoardGrid.tv-grid-27,
+#tvBoardGrid.tv-grid-28,
+#tvBoardGrid.tv-grid-29,
+#tvBoardGrid.tv-grid-30 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Cada fila de jugador: Nombre | Vidas | ✓/✗ | Comodines (en una sola línea) */
+#tvBoardGrid .player-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: clamp(6px, 0.75vw, 14px);
+  text-align: left;
+  padding: clamp(4px, 0.55vw, 9px) clamp(10px, 1.1vw, 16px) clamp(4px, 0.55vw, 9px) clamp(14px, 1.3vw, 20px);
+  border-radius: clamp(11px, 1vw, 16px);
+  min-height: 0;
+}
+#tvBoardGrid .player-card::before {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: auto;
+  width: 6px;
+  height: auto;
+  background: var(--accent, #38bdf8);
+}
+#tvBoardGrid .player-card.is-winner::before {
+  width: 7px;
+  height: auto;
+  background: linear-gradient(180deg, #fde68a, #f5c451, #d97706);
+}
+
+/* Resalte de turno actual (sin agrandar la caja) */
+#tvBoardGrid .player-card.is-active-turn {
+  border-color: #f5c451;
+  box-shadow: 0 0 0 1.5px rgba(245, 196, 81, 0.75), 0 0 22px rgba(245, 196, 81, 0.34), 0 10px 26px rgba(0, 0, 0, 0.45);
+  background: linear-gradient(90deg, rgba(110, 24, 34, 0.72) 0%, rgba(22, 60, 42, 0.96) 45%, rgba(12, 34, 24, 0.96) 100%);
+}
+
+/* Resalte para quien está a 1 palomita de ganar */
+#tvBoardGrid .player-card.is-near-win:not(.is-active-turn) {
+  border-color: rgba(251, 191, 36, 0.72);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.25), 0 10px 24px rgba(0, 0, 0, 0.42);
+}
+
+/* Columna 1: Nombre + etiqueta compacta */
+.pc-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+#tvBoardGrid .pc-name {
+  width: auto;
+  flex: 0 1 auto;
+  min-width: 0;
+  font-size: clamp(0.95rem, 1.48vw, 1.7rem);
+  line-height: 1.1;
+}
+#tvBoardGrid.tv-grid-1 .pc-name,
+#tvBoardGrid.tv-grid-2 .pc-name,
+#tvBoardGrid.tv-grid-3 .pc-name,
+#tvBoardGrid.tv-grid-4 .pc-name {
+  font-size: clamp(1.35rem, 2.3vw, 2.4rem);
+}
+.pc-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: clamp(0.54rem, 0.65vw, 0.72rem);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.badge-turn {
+  background: #f5c451;
+  color: #1f1404;
+}
+.badge-near-win {
+  background: rgba(245, 158, 11, 0.22);
+  border: 1px solid rgba(251, 191, 36, 0.75);
+  color: #fde68a;
+}
+.badge-winner {
+  background: linear-gradient(90deg, #fde68a, #f5c451);
+  color: #1f1404;
+}
+
+/* Columnas 2, 3 y 4: Corazones | Marcas | Íconos de comodín */
+#tvBoardGrid .pc-lives,
+#tvBoardGrid .pc-marks,
+#tvBoardGrid .pc-lifelines {
+  width: auto;
+  min-height: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: clamp(2px, 0.35vw, 5px);
+}
+#tvBoardGrid .heart-icon {
+  width: clamp(16px, 1.85vw, 31px);
+  height: clamp(16px, 1.85vw, 31px);
+}
+#tvBoardGrid .mark-badge {
+  width: clamp(17px, 1.85vw, 30px);
+  height: clamp(17px, 1.85vw, 30px);
+}
+#tvBoardGrid .lifeline-pill {
+  width: clamp(22px, 2.05vw, 32px);
+  height: clamp(22px, 2.05vw, 32px);
+  padding: 0;
+  gap: 0;
+  border-radius: 999px;
+}
+#tvBoardGrid .lifeline-pill span { display: none; }
+#tvBoardGrid .lifeline-pill svg {
+  width: clamp(12px, 1.15vw, 17px);
+  height: clamp(12px, 1.15vw, 17px);
+}
+
+/* Ajustes ligeramente mayores cuando quedan pocos vivos (1–6) */
+#tvBoardGrid.tv-grid-1 .heart-icon,
+#tvBoardGrid.tv-grid-2 .heart-icon,
+#tvBoardGrid.tv-grid-3 .heart-icon,
+#tvBoardGrid.tv-grid-4 .heart-icon,
+#tvBoardGrid.tv-grid-5 .heart-icon,
+#tvBoardGrid.tv-grid-6 .heart-icon {
+  width: clamp(24px, 2.6vw, 42px);
+  height: clamp(24px, 2.6vw, 42px);
+}
+#tvBoardGrid.tv-grid-1 .mark-badge,
+#tvBoardGrid.tv-grid-2 .mark-badge,
+#tvBoardGrid.tv-grid-3 .mark-badge,
+#tvBoardGrid.tv-grid-4 .mark-badge,
+#tvBoardGrid.tv-grid-5 .mark-badge,
+#tvBoardGrid.tv-grid-6 .mark-badge {
+  width: clamp(24px, 2.5vw, 40px);
+  height: clamp(24px, 2.5vw, 40px);
+}
+#tvBoardGrid.tv-grid-1 .lifeline-pill,
+#tvBoardGrid.tv-grid-2 .lifeline-pill,
+#tvBoardGrid.tv-grid-3 .lifeline-pill,
+#tvBoardGrid.tv-grid-4 .lifeline-pill,
+#tvBoardGrid.tv-grid-5 .lifeline-pill,
+#tvBoardGrid.tv-grid-6 .lifeline-pill {
+  width: clamp(28px, 2.8vw, 42px);
+  height: clamp(28px, 2.8vw, 42px);
+}
+
+/* En celulares / pantallas estrechas: 1 columna con scroll cómodo */
+@media (max-width: 780px) {
+  #tvTurnBanner:not(.hidden) { flex-wrap: wrap; gap: 6px; }
+  #tvTurnBanner .pc-lifelines { display: none; }
+  #tvBoardGrid,
+  #tvBoardGrid.tv-grid-25,
+  #tvBoardGrid.tv-grid-26,
+  #tvBoardGrid.tv-grid-27,
+  #tvBoardGrid.tv-grid-28,
+  #tvBoardGrid.tv-grid-29,
+  #tvBoardGrid.tv-grid-30 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+  #tvBoardGrid .player-card { min-height: 52px; }
+  #tvBoardScroll { overflow-y: auto; }
+}
   </style>
 </head>
 <body class="h-[100dvh] w-full overflow-hidden">
@@ -682,9 +1148,10 @@
         ↩ Deshacer
       </button>
     </header>
-    <div id="ctrlSyncGuardBanner" class="hidden shrink-0 px-3.5 py-2 bg-amber-500/20 border-b border-amber-400/40 text-amber-200 text-xs font-bold text-center">
-   Esperando datos actuales de la TV antes de editar...
- </div>
+    <div id="ctrlSyncGuardBanner" class="hidden shrink-0 px-3.5 py-2 bg-amber-500/20 border-b border-amber-400/40 text-amber-200 text-xs font-bold flex items-center justify-center gap-2.5 flex-wrap">
+      <span>Esperando datos actuales de la TV antes de editar...</span>
+      <button id="btnCtrlBannerReconnect" class="btn-press px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-black">Reconectar</button>
+    </div>
 
     <!-- Contenido con scroll -->
     <div class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden safe-x px-3.5 sm:px-5 py-3.5 space-y-4">
@@ -883,10 +1350,13 @@
               </div>
             </div>
 
+            <button id="btnCtrlReconnect" class="btn-press w-full min-h-[42px] rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200 font-bold text-xs">
+              Reconectar con la TV
+            </button>
+            <button id="btnCtrlClearLocalBackup" title="Borra únicamente el respaldo guardado en este navegador" class="btn-press w-full min-h-[42px] rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 font-bold text-xs">
+              Limpiar respaldo local de este dispositivo
+            </button>
             <button id="btnCtrlExitSettings" class="btn-press w-full min-h-[46px] rounded-xl bg-slate-950 border border-white/15 text-slate-300 font-bold text-sm">
-              <button id="btnCtrlClearLocalBackup" class="btn-press w-full min-h-[42px] rounded-xl bg-slate-800/80 border border-white/10 text-slate-300 font-bold text-xs">
-           Limpiar respaldo local de esta sala
-         </button>
               Cambiar de sala / Salir
             </button>
           </div>
@@ -948,6 +1418,10 @@
         0 / 0 leídas
       </span>
     </header>
+    <div id="modSyncGuardBanner" class="hidden shrink-0 px-3.5 py-2 bg-amber-500/20 border-b border-amber-400/40 text-amber-200 text-xs font-bold flex items-center justify-center gap-2.5 flex-wrap">
+      <span>Esperando datos actuales de la TV antes de editar...</span>
+      <button id="btnModBannerReconnect" class="btn-press px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-black">Reconectar</button>
+    </div>
 
     <!-- Tira compacta de solo lectura con el jugador en turno -->
     <div id="modActivePlayerStrip" class="shrink-0 safe-x px-3.5 sm:px-5 py-2 bg-slate-900/70 border-b border-white/10 flex items-center justify-between gap-2 text-xs"></div>
@@ -1226,6 +1700,9 @@
               Copiar enlace TV
             </button>
           </div>
+          <button id="btnModReconnect" class="btn-press w-full min-h-[42px] rounded-xl bg-sky-500/15 border border-sky-400/40 text-sky-200 font-bold text-xs">
+            Reconectar con la TV
+          </button>
           <button id="btnModExitRoom" class="btn-press w-full min-h-[48px] mt-1 rounded-xl bg-slate-950 border border-white/15 text-slate-300 font-bold text-sm">
             Cambiar de sala / Salir
           </button>
@@ -1264,7 +1741,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA DE LA APLICACIÓN (FIREBASE + BROADCASTCHANNEL + AUDIO + QR)    -->
+  <!-- LÓGICA DE LA APLICACIÓN (PEERJS + BROADCASTCHANNEL + LOCALSTORAGE + AUDIO + QR) -->
   <!-- ===================================================================== -->
   <script>
     /* -------------------------------------------------------------------
@@ -1642,7 +2119,7 @@
     }
 
     /* -------------------------------------------------------------------
-     * ESTADO GLOBAL EN MEMORIA (SIN localStorage)
+     * ESTADO GLOBAL EN MEMORIA (CON RESPALDO localStorage)
      * ------------------------------------------------------------------- */
     let role = null; // 'tv' | 'control' | 'moderator' | null
     let roomCode = '';
@@ -1659,7 +2136,6 @@
     let qrTargetRole = 'control';
     let qrRenderedForUrl = null;
     let heartbeatTimer = null;
-    let unsubSnapshot = null;
     let broadcastChannel = null;
 
     // Estado exclusivo del Moderador
@@ -1672,23 +2148,36 @@
     let modDeleteConfirmId = null;
 
     // Estado de conexión PeerJS (sin Firebase)
+    // Si necesitas conectar Control/Moderador por datos móviles (4G/5G) bajo NAT simétrico/CGNAT,
+    // agrega aquí tu servidor TURN (preferiblemente con turns: en el puerto 443/TCP).
+    // Ejemplo:
+    // {
+    //   urls: [
+    //     'turn:TU_SERVIDOR_TURN:3478?transport=udp',
+    //     'turns:TU_SERVIDOR_TURN:443?transport=tcp'
+    //   ],
+    //   username: 'TU_USUARIO',
+    //   credential: 'TU_CREDENCIAL'
+    // }
+    const EXTRA_TURN_ICE_SERVERS = [];
     const PEER_PREFIX = 'tablero-preguntas-v4-';
     const PEER_OPTIONS = {
       config: {
         iceServers: [
           { urls: 'stun:stun.l.google.com:19302' },
           { urls: 'stun:stun1.l.google.com:19302' },
-          { urls: 'stun:stun.cloudflare.com:3478' }
+          { urls: 'stun:stun.cloudflare.com:3478' },
+          ...EXTRA_TURN_ICE_SERVERS
         ]
       }
     };
-    
+
     let peer = null;
     let peerSessionId = 0;
     let peerReconnectTimer = null;
     let hostConnections = new Map(); // solo TV (host): peerId -> DataConnection
     let clientConn = null;           // solo Control / Moderador -> TV
-    let peerConnected = false;
+    let clientConnectFailCount = 0;
     let peerStatusText = '';
     const STORAGE_PREFIX = 'tablero_preguntas_v43_';
     let hasReceivedInitialState = false;
@@ -1697,6 +2186,7 @@
     let modLastResetEpoch = 0;
     let wakeLockSentinel = null;
     let audioUnlockBound = false;
+    let globalNetListenersBound = false;
 
     /* -------------------------------------------------------------------
      * UTILIDADES GENERALES
@@ -1843,9 +2333,10 @@
     }
 
     function updateCtrlSyncGuard() {
-      const banner = document.getElementById('ctrlSyncGuardBanner');
-      if (!banner) return;
-      banner.classList.toggle('hidden', role !== 'control' || hasReceivedInitialState);
+      const ctrlBanner = document.getElementById('ctrlSyncGuardBanner');
+      if (ctrlBanner) ctrlBanner.classList.toggle('hidden', role !== 'control' || hasReceivedInitialState);
+      const modBanner = document.getElementById('modSyncGuardBanner');
+      if (modBanner) modBanner.classList.toggle('hidden', role !== 'moderator' || hasReceivedInitialState);
     }
 
     let toastTimer = null;
@@ -1870,10 +2361,15 @@
       try {
         if (!audioCtx) {
           const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
+          if (AC) {
+            audioCtx = new AC();
+            audioCtx.addEventListener?.('statechange', updateAudioUnlockBanner);
+          }
         }
         if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
+          audioCtx.resume().then(updateAudioUnlockBanner).catch(updateAudioUnlockBanner);
+        } else {
+          updateAudioUnlockBanner();
         }
       } catch (err) {
         console.warn('Audio no disponible:', err);
@@ -1999,7 +2495,7 @@
         try { peer.destroy(); } catch {}
         peer = null;
       }
-      peerConnected = false;
+      clientConnectFailCount = 0;
       peerStatusText = '';
     }
 
@@ -2186,7 +2682,6 @@
 
       peer.on('open', () => {
         if (sessionId !== peerSessionId) return;
-        peerConnected = true;
         peerStatusText = '';
         roomState.tvHeartbeat = Date.now();
         updateConnectionIndicators();
@@ -2220,7 +2715,6 @@
 
       peer.on('disconnected', () => {
         if (sessionId !== peerSessionId) return;
-        peerConnected = false;
         peerStatusText = 'Reconectando sala...';
         updateConnectionIndicators();
         if (peerReconnectTimer) clearTimeout(peerReconnectTimer);
@@ -2263,13 +2757,52 @@
 
       const scheduleRetry = (message) => {
         if (sessionId !== peerSessionId) return;
-        peerConnected = false;
-        peerStatusText = message;
+        clientConnectFailCount += 1;
+        peerStatusText = clientConnectFailCount >= 3 && EXTRA_TURN_ICE_SERVERS.length === 0
+          ? 'Sin enlace P2P (en datos puede requerir TURN)'
+          : message;
         updateConnectionIndicators();
         if (peerReconnectTimer) clearTimeout(peerReconnectTimer);
         peerReconnectTimer = setTimeout(() => {
-          if (sessionId === peerSessionId) openHostConn();
+          if (sessionId !== peerSessionId) return;
+          if (!peer || peer.destroyed) {
+            connectToPeerHost(code, sessionId);
+          } else if (peer.disconnected) {
+            try { peer.reconnect(); } catch {}
+          } else {
+            openHostConn();
+          }
         }, 3000);
+      };
+
+      const attachIceWatch = (conn) => {
+        const pc = conn && conn.peerConnection;
+        if (!pc || conn.__iceWatched) return;
+        conn.__iceWatched = true;
+        const onStateChange = () => {
+          if (sessionId !== peerSessionId || clientConn !== conn) return;
+          const iceState = pc.iceConnectionState;
+          const connState = pc.connectionState;
+          if (iceState === 'failed' || connState === 'failed' || connState === 'closed') {
+            try { conn.close(); } catch {}
+            clientConn = null;
+            scheduleRetry('Red cambió; reconectando con TV...');
+          } else if (iceState === 'disconnected' || connState === 'disconnected') {
+            peerStatusText = 'Red inestable; reconectando...';
+            updateConnectionIndicators();
+            if (peerReconnectTimer) clearTimeout(peerReconnectTimer);
+            peerReconnectTimer = setTimeout(() => {
+              if (sessionId !== peerSessionId || clientConn !== conn) return;
+              if (pc.iceConnectionState === 'disconnected' || pc.iceConnectionState === 'failed' || pc.connectionState === 'disconnected') {
+                try { conn.close(); } catch {}
+                clientConn = null;
+                scheduleRetry('Reconectando tras cambio de red...');
+              }
+            }, 3500);
+          }
+        };
+        pc.addEventListener?.('iceconnectionstatechange', onStateChange);
+        pc.addEventListener?.('connectionstatechange', onStateChange);
       };
 
       const openHostConn = () => {
@@ -2278,13 +2811,21 @@
           try { clientConn.close(); } catch {}
           clientConn = null;
         }
-        const conn = peer.connect(hostId, { reliable: true });
+        let conn = null;
+        try {
+          conn = peer.connect(hostId, { reliable: true });
+        } catch {
+          scheduleRetry(`Esperando TV (${code})...`);
+          return;
+        }
         clientConn = conn;
+        attachIceWatch(conn);
 
         conn.on('open', () => {
           if (sessionId !== peerSessionId || clientConn !== conn) return;
-          peerConnected = true;
+          clientConnectFailCount = 0;
           peerStatusText = '';
+          attachIceWatch(conn);
           sendHeartbeat();
           updateConnectionIndicators();
         });
@@ -2325,7 +2866,6 @@
 
       peer.on('disconnected', () => {
         if (sessionId !== peerSessionId) return;
-        peerConnected = false;
         peerStatusText = 'Reconectando red...';
         updateConnectionIndicators();
         if (peerReconnectTimer) clearTimeout(peerReconnectTimer);
@@ -2344,6 +2884,32 @@
           scheduleRetry('Reintentando conexión...');
         }
       });
+    }
+
+    function reconnectPeerNow(manual = false) {
+      if (!roomCode) return;
+      if (role === 'tv') {
+        if (!peer || peer.destroyed) {
+          startPeerHost(roomCode, peerSessionId);
+        } else if (peer.disconnected) {
+          try { peer.reconnect(); } catch {}
+        }
+        sendHeartbeat();
+        if (manual) showToast('Sala TV verificada');
+        return;
+      }
+      if (typeof window.Peer === 'undefined') {
+        if (manual) showToast('PeerJS no cargó; revisa tu conexión');
+        return;
+      }
+      cleanupPeer();
+      peerStatusText = `Reconectando con TV (${roomCode})...`;
+      updateConnectionIndicators();
+      if (broadcastChannel) {
+        try { broadcastChannel.postMessage({ type: 'request_full_state' }); } catch {}
+      }
+      connectToPeerHost(roomCode, peerSessionId);
+      if (manual) showToast('Reconectando con la TV...');
     }
 
     async function persistState(nextState, emitEvent = null, changedKeys = null) {
@@ -2379,6 +2945,10 @@
     }
 
     async function persistModeratorData(includeQuestions = false) {
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
       roomState.modUpdatedAt = Date.now();
       const patch = {
         questionState: roomState.questionState,
@@ -2396,6 +2966,7 @@
 
     async function syncActivePlayerId(playerId) {
       roomState.activePlayerId = playerId;
+      if (role !== 'tv' && !hasReceivedInitialState) return;
       const msg = { type: 'patch', senderRole: role, patch: { activePlayerId: playerId } };
       if (broadcastChannel) {
         try { broadcastChannel.postMessage(msg); } catch {}
@@ -2452,13 +3023,21 @@
         activePlayerId = roomState.activePlayerId || roomState.players[0]?.id || null;
       }
 
+      let pendingTvEvent = null;
       if (role === 'tv') {
+        // Si un jugador recuperó vidas (p. ej. deshacer/reiniciar), no debe seguir marcado como saliendo
+        roomState.players.forEach(p => {
+          if (p.lives > 0 && hidingPlayerIds.has(p.id)) hidingPlayerIds.delete(p.id);
+        });
         if (!hasLoadedInitialTvSnapshot) {
           hasLoadedInitialTvSnapshot = true;
           lastSeenEventId = roomState.lastEvent?.id || null;
         } else if (roomState.lastEvent && roomState.lastEvent.id !== lastSeenEventId) {
           lastSeenEventId = roomState.lastEvent.id;
-          triggerTvEvent(roomState.lastEvent);
+          pendingTvEvent = roomState.lastEvent;
+          if (pendingTvEvent.type === 'eliminated' && pendingTvEvent.playerId) {
+            hidingPlayerIds.add(pendingTvEvent.playerId);
+          }
         }
         const ctrlOnline = Date.now() - (roomState.controlHeartbeat || 0) < ONLINE_WINDOW_MS;
         if (ctrlOnline && !qrEverClosedForConnect && qrTargetRole === 'control') {
@@ -2490,6 +3069,8 @@
       }
 
       renderCurrentRole();
+      if (role === 'tv') updateAudioUnlockBanner();
+      if (pendingTvEvent) triggerTvEvent(pendingTvEvent);
     }
 
     async function subscribeRoom(code, forceNewState = false) {
@@ -2578,7 +3159,6 @@
       }
       if (evt.playerId && evt.type === 'eliminated') {
         hidingPlayerIds.add(evt.playerId);
-        renderTvView();
         const card = document.querySelector(`[data-player-card="${evt.playerId}"]`);
         if (card) {
           card.classList.remove('anim-shake', 'is-eliminating');
@@ -2587,7 +3167,7 @@
         }
         setTimeout(() => {
           hidingPlayerIds.delete(evt.playerId);
-          renderTvView();
+          if (role === 'tv') renderTvView();
         }, 580);
       } else if (evt.playerId && evt.type === 'fail') {
         const card = document.querySelector(`[data-player-card="${evt.playerId}"]`);
@@ -2613,6 +3193,7 @@
       else if (evt.type === 'win') showToast(`★ ¡GANÓ ${pName || 'un jugador'}!`);
       else if (evt.type === 'eliminated') showToast(`Eliminado: ${pName || 'jugador'}`);
       else if (evt.type === 'lifeline') showToast(`${pName || 'Jugador'} usó: ${evt.label || 'comodín'}`);
+      else if (evt.type === 'reset_round') showToast('Nueva partida iniciada desde Control');
     }
 
     /* -------------------------------------------------------------------
@@ -2623,6 +3204,7 @@
       const visiblePlayers = roomState.players.filter(p => p.lives > 0 || hidingPlayerIds.has(p.id));
       const aliveBadge = document.getElementById('tvAliveCount');
       if (aliveBadge) aliveBadge.textContent = `${alivePlayers.length} vivos`;
+
       const tvView = document.getElementById('tvView');
       const header = document.getElementById('tvHeader');
       header.classList.toggle('hidden', !roomState.settings.showTitle);
@@ -2631,33 +3213,25 @@
       document.getElementById('tvSoundIconOn').classList.toggle('hidden', !roomState.settings.soundEnabled);
       document.getElementById('tvSoundIconOff').classList.toggle('hidden', roomState.settings.soundEnabled);
 
-      const grid = document.getElementById('tvBoardGrid');
-      const count = Math.min(Math.max(roomState.players.length, 1), MAX_PLAYERS);
-      const densityClass = count >= 21 ? 'tv-dense-lg' : (count >= 13 ? 'tv-dense-md' : '');
-      grid.className = `tv-grid-${count} ${densityClass}`.trim();
-      tvView.classList.toggle('tv-dense-view', count >= 13);
-      grid.innerHTML = '';
+      const boardScroll = document.getElementById('tvBoardScroll');
+      let turnBanner = document.getElementById('tvTurnBanner');
+      if (!turnBanner) {
+        turnBanner = document.createElement('div');
+        turnBanner.id = 'tvTurnBanner';
+        tvView.insertBefore(turnBanner, boardScroll);
+      }
 
-      
+      const goal = Math.max(1, Number(roomState.settings.goalCorrect) || 5);
+      const turnPlayer = visiblePlayers.find(p => p.id === roomState.activePlayerId && p.lives > 0)
+        || alivePlayers[0]
+        || null;
 
-      roomState.players.forEach(p => {
+      // Helper reutilizable para vidas, marcas y comodines
+      const buildPlayerSegments = (p, shortLabelsOnly) => {
         const results = Array.isArray(p.results) ? p.results : [];
         const okCount = results.filter(r => r === 'ok').length;
-        const isWinner = okCount >= roomState.settings.goalCorrect;
-        const isElim = p.lives <= 0;
         const usedIds = Array.isArray(p.usedLifelines) ? p.usedLifelines : [];
 
-        const card = document.createElement('div');
-        card.className = `player-card ${isWinner ? 'is-winner' : ''} ${isElim ? 'is-eliminated' : ''}`;
-        card.style.setProperty('--accent', p.color || '#38bdf8');
-        card.dataset.playerCard = p.id;
-
-        // 1. Nombre
-        const nameEl = document.createElement('div');
-        nameEl.className = 'pc-name';
-        nameEl.textContent = p.name;
-
-        // 2. Vidas
         const livesEl = document.createElement('div');
         livesEl.className = 'pc-lives';
         for (let i = 0; i < roomState.settings.maxLives; i++) {
@@ -2667,7 +3241,6 @@
           livesEl.appendChild(span);
         }
 
-        // 3. Palomitas y taches en orden cronológico + espacios restantes
         const marksEl = document.createElement('div');
         marksEl.className = 'pc-marks';
         results.forEach(r => {
@@ -2676,14 +3249,13 @@
           badge.innerHTML = r === 'ok' ? SVG_CHECK : SVG_CROSS;
           marksEl.appendChild(badge);
         });
-        const remaining = Math.max(0, roomState.settings.goalCorrect - okCount);
+        const remaining = Math.max(0, goal - okCount);
         for (let i = 0; i < remaining; i++) {
           const empty = document.createElement('span');
           empty.className = 'mark-badge mark-empty';
           marksEl.appendChild(empty);
         }
 
-        // 4. Comodines individuales
         const llEl = document.createElement('div');
         llEl.className = 'pc-lifelines';
         roomState.lifelines.forEach(ll => {
@@ -2691,11 +3263,107 @@
           if (used && roomState.settings.lifelineBehavior === 'hide') return;
           const pill = document.createElement('span');
           pill.className = `lifeline-pill ${used ? 'used-strike' : ''}`;
-          pill.innerHTML = `${getIconSvg(ll.icon)}<span>${escapeHtml(ll.label)}</span>`;
+          pill.title = ll.label;
+          const displayLabel = shortLabelsOnly ? getShortLifelineLabel(ll.label) : ll.label;
+          pill.innerHTML = `${getIconSvg(ll.icon)}<span>${escapeHtml(displayLabel)}</span>`;
           llEl.appendChild(pill);
         });
 
-        card.append(nameEl, livesEl, marksEl, llEl);
+        return { okCount, livesEl, marksEl, llEl };
+      };
+
+      // Barra superior compacta con el jugador en turno
+      turnBanner.innerHTML = '';
+      if (turnPlayer) {
+        turnBanner.classList.remove('hidden');
+        turnBanner.style.setProperty('--accent', turnPlayer.color || '#f5c451');
+
+        const tbLeft = document.createElement('div');
+        tbLeft.className = 'tb-left';
+        const tbLabel = document.createElement('span');
+        tbLabel.className = 'tb-label';
+        tbLabel.textContent = 'Turno';
+        const tbName = document.createElement('span');
+        tbName.className = 'tb-name';
+        tbName.textContent = turnPlayer.name;
+        tbLeft.append(tbLabel, tbName);
+
+        const seg = buildPlayerSegments(turnPlayer, true);
+        if (goal >= 2 && seg.okCount === goal - 1) {
+          const near = document.createElement('span');
+          near.className = 'pc-badge badge-near-win';
+          near.textContent = '★ A 1';
+          tbLeft.appendChild(near);
+        }
+
+        const tbStats = document.createElement('div');
+        tbStats.className = 'tb-stats';
+        tbStats.append(seg.livesEl, seg.marksEl, seg.llEl);
+        turnBanner.append(tbLeft, tbStats);
+      } else {
+        turnBanner.classList.add('hidden');
+      }
+
+      const grid = document.getElementById('tvBoardGrid');
+      const count = Math.min(Math.max(visiblePlayers.length, 1), MAX_PLAYERS);
+      const densityClass = count >= 21 ? 'tv-dense-lg' : (count >= 13 ? 'tv-dense-md' : '');
+      grid.className = `tv-grid-${count} ${densityClass}`.trim();
+      tvView.classList.toggle('tv-dense-view', count >= 13);
+      grid.innerHTML = '';
+
+      if (visiblePlayers.length === 0 && roomState.players.length > 0) {
+        const empty = document.createElement('div');
+        empty.className = 'flex items-center justify-center text-center text-slate-300 font-bold text-xl sm:text-2xl px-6';
+        empty.textContent = 'Todos los jugadores fueron eliminados — reinicia el marcador desde el Control';
+        grid.appendChild(empty);
+        updateConnectionIndicators();
+        renderQrIfNeeded();
+        return;
+      }
+
+      visiblePlayers.forEach(p => {
+        const isElim = p.lives <= 0;
+        const seg = buildPlayerSegments(p, true);
+        const isWinner = seg.okCount >= goal;
+        const isTurn = Boolean(turnPlayer && p.id === turnPlayer.id && !isElim);
+        const isNearWin = !isWinner && !isElim && goal >= 2 && seg.okCount === goal - 1;
+
+        const card = document.createElement('div');
+        card.className = `player-card ${isWinner ? 'is-winner' : ''} ${isElim ? 'is-eliminated' : ''} ${isTurn ? 'is-active-turn' : ''} ${isNearWin ? 'is-near-win' : ''}`.trim();
+        card.style.setProperty('--accent', p.color || '#38bdf8');
+        card.dataset.playerCard = p.id;
+
+        const leftEl = document.createElement('div');
+        leftEl.className = 'pc-left';
+
+        const nameEl = document.createElement('div');
+        nameEl.className = 'pc-name';
+        nameEl.textContent = p.name;
+        leftEl.appendChild(nameEl);
+
+        if (isWinner) {
+          const tag = document.createElement('span');
+          tag.className = 'pc-badge badge-winner';
+          tag.textContent = 'GANÓ';
+          leftEl.appendChild(tag);
+        } else if (isTurn && isNearWin) {
+          const tag = document.createElement('span');
+          tag.className = 'pc-badge badge-turn';
+          tag.textContent = 'TURNO · ★ A 1';
+          leftEl.appendChild(tag);
+        } else if (isTurn) {
+          const tag = document.createElement('span');
+          tag.className = 'pc-badge badge-turn';
+          tag.textContent = 'TURNO';
+          leftEl.appendChild(tag);
+        } else if (isNearWin) {
+          const tag = document.createElement('span');
+          tag.className = 'pc-badge badge-near-win';
+          tag.textContent = '★ A 1';
+          leftEl.appendChild(tag);
+        }
+
+        card.append(leftEl, seg.livesEl, seg.marksEl, seg.llEl);
         grid.appendChild(card);
       });
 
@@ -2761,7 +3429,8 @@
       historyStack.push(cloneState({
         players: roomState.players,
         lifelines: roomState.lifelines,
-        settings: roomState.settings
+        settings: roomState.settings,
+        activePlayerId
       }));
       if (historyStack.length > 30) historyStack.shift();
     }
@@ -2957,7 +3626,7 @@
           const p = roomState.players.find(x => x.id === inp.dataset.pname);
           if (!p) return;
           p.name = e.target.value.trim() || 'Jugador';
-          persistState(roomState);
+          persistState(roomState, null, ['players']);
         };
       });
       list.querySelectorAll('[data-pcolor]').forEach(inp => {
@@ -2965,7 +3634,7 @@
           const p = roomState.players.find(x => x.id === inp.dataset.pcolor);
           if (!p) return;
           p.color = e.target.value;
-          persistState(roomState);
+          persistState(roomState, null, ['players']);
         };
       });
       list.querySelectorAll('[data-preset]').forEach(btn => {
@@ -2976,7 +3645,7 @@
           p.lives = roomState.settings.maxLives;
           p.results = [];
           p.usedLifelines = [];
-          persistState(roomState);
+          persistState(roomState, null, ['players']);
           showToast(`Marcador reiniciado: ${p.name}`);
         };
       });
@@ -2996,7 +3665,7 @@
             activePlayerId = roomState.players[0]?.id || null;
             roomState.activePlayerId = activePlayerId;
           }
-          persistState(roomState);
+          persistState(roomState, null, ['players', 'activePlayerId']);
         };
       });
     }
@@ -3029,13 +3698,13 @@
       llWrap.querySelectorAll('[data-llicon]').forEach(sel => {
         sel.onchange = (e) => {
           const ll = roomState.lifelines.find(x => x.id === sel.dataset.llicon);
-          if (ll) { ll.icon = e.target.value; persistState(roomState); }
+          if (ll) { ll.icon = e.target.value; persistState(roomState, null, ['lifelines']); }
         };
       });
       llWrap.querySelectorAll('[data-lllabel]').forEach(inp => {
         inp.onchange = (e) => {
           const ll = roomState.lifelines.find(x => x.id === inp.dataset.lllabel);
-          if (ll) { ll.label = e.target.value.trim() || 'Comodín'; persistState(roomState); }
+          if (ll) { ll.label = e.target.value.trim() || 'Comodín'; persistState(roomState, null, ['lifelines']); }
         };
       });
       llWrap.querySelectorAll('[data-lldel]').forEach(btn => {
@@ -3049,7 +3718,7 @@
               p.usedLifelines = (p.usedLifelines || []).filter(id => id !== removed.id);
             });
           }
-          persistState(roomState);
+          persistState(roomState, null, ['lifelines', 'players']);
         };
       });
     }
@@ -3063,23 +3732,27 @@
       p.results.push('ok');
       const nextOk = prevOk + 1;
       const won = prevOk < roomState.settings.goalCorrect && nextOk >= roomState.settings.goalCorrect;
-      persistState(roomState, { type: won ? 'win' : 'ok', playerId: p.id });
+      persistState(roomState, { type: won ? 'win' : 'ok', playerId: p.id }, ['players']);
     }
 
-    function removeEliminatedPlayer(playerId) {
-      const idx = roomState.players.findIndex(x => x.id === playerId);
-      if (idx === -1) return null;
-      const [removed] = roomState.players.splice(idx, 1);
-      if (deleteConfirmPlayerId === playerId) deleteConfirmPlayerId = null;
-      if (roomState.players.length === 0) {
+    function selectNextAlivePlayer(afterId) {
+      const players = roomState.players;
+      if (players.length === 0) {
         activePlayerId = null;
         roomState.activePlayerId = null;
-      } else if (activePlayerId === playerId || roomState.activePlayerId === playerId) {
-        const nextPlayer = roomState.players[idx % roomState.players.length];
-        activePlayerId = nextPlayer.id;
-        roomState.activePlayerId = nextPlayer.id;
+        return;
       }
-      return removed;
+      const startIdx = Math.max(players.findIndex(x => x.id === afterId), 0);
+      for (let step = 1; step <= players.length; step++) {
+        const candidate = players[(startIdx + step) % players.length];
+        if (candidate && candidate.lives > 0) {
+          activePlayerId = candidate.id;
+          roomState.activePlayerId = candidate.id;
+          return;
+        }
+      }
+      activePlayerId = players[0]?.id || null;
+      roomState.activePlayerId = activePlayerId;
     }
 
     function ctrlActionMal() {
@@ -3094,10 +3767,14 @@
         if (p.lives === 0) elim = true;
       }
       if (elim) {
-        removeEliminatedPlayer(p.id);
+        selectNextAlivePlayer(p.id);
         showToast(`Eliminado: ${p.name}`);
       }
-      persistState(roomState, { type: elim ? 'eliminated' : 'fail', playerId: p.id, label: elim ? p.name : null });
+      persistState(
+        roomState,
+        { type: elim ? 'eliminated' : 'fail', playerId: p.id, label: elim ? p.name : null },
+        ['players', 'activePlayerId']
+      );
     }
 
     function ctrlActionLife(delta) {
@@ -3109,10 +3786,14 @@
       p.lives = next;
       const elim = delta < 0 && next === 0;
       if (elim) {
-        removeEliminatedPlayer(p.id);
+        selectNextAlivePlayer(p.id);
         showToast(`Eliminado: ${p.name}`);
       }
-      persistState(roomState, delta < 0 ? { type: elim ? 'eliminated' : 'fail', playerId: p.id, label: elim ? p.name : null } : null);
+      persistState(
+        roomState,
+        delta < 0 ? { type: elim ? 'eliminated' : 'fail', playerId: p.id, label: elim ? p.name : null } : null,
+        ['players', 'activePlayerId']
+      );
     }
 
     function ctrlActionAddMark(type) {
@@ -3123,7 +3804,7 @@
       const prevOk = p.results.filter(r => r === 'ok').length;
       p.results.push(type);
       const won = type === 'ok' && prevOk < roomState.settings.goalCorrect && p.results.filter(r => r === 'ok').length >= roomState.settings.goalCorrect;
-      persistState(roomState, { type: won ? 'win' : type === 'ok' ? 'ok' : 'fail', playerId: p.id });
+      persistState(roomState, { type: won ? 'win' : type === 'ok' ? 'ok' : 'fail', playerId: p.id }, ['players']);
     }
 
     function ctrlRemoveLastMark() {
@@ -3131,7 +3812,7 @@
       if (!p || !Array.isArray(p.results) || p.results.length === 0) return;
       pushHistory();
       p.results.pop();
-      persistState(roomState);
+      persistState(roomState, null, ['players']);
     }
 
     function togglePlayerLifeline(playerId, llId) {
@@ -3142,11 +3823,11 @@
       const idx = p.usedLifelines.indexOf(llId);
       if (idx >= 0) {
         p.usedLifelines.splice(idx, 1);
-        persistState(roomState);
+        persistState(roomState, null, ['players']);
       } else {
         p.usedLifelines.push(llId);
         const llLabel = roomState.lifelines.find(x => x.id === llId)?.label || 'comodín';
-        persistState(roomState, { type: 'lifeline', playerId: p.id, label: llLabel });
+        persistState(roomState, { type: 'lifeline', playerId: p.id, label: llLabel }, ['players']);
       }
     }
 
@@ -3156,10 +3837,13 @@
       roomState.players = prev.players;
       roomState.lifelines = prev.lifelines;
       roomState.settings = prev.settings;
-      if (!roomState.players.some(p => p.id === activePlayerId)) {
+      if (prev.activePlayerId && roomState.players.some(p => p.id === prev.activePlayerId)) {
+        activePlayerId = prev.activePlayerId;
+      } else if (!roomState.players.some(p => p.id === activePlayerId)) {
         activePlayerId = roomState.players[0]?.id || null;
       }
-      persistState(roomState);
+      roomState.activePlayerId = activePlayerId;
+      persistState(roomState, null, ['players', 'lifelines', 'settings', 'activePlayerId']);
       showToast('Acción deshecha');
     }
 
@@ -3565,10 +4249,15 @@
 
       list.querySelectorAll('[data-jump]').forEach(btn => {
         btn.onclick = () => {
+          if (role !== 'tv' && !hasReceivedInitialState) {
+            showToast('Espera a conectar con la TV para editar');
+            return;
+          }
+          pushModNavHistory(roomState.questionState.currentIndex || 0);
           roomState.questionState.currentIndex = Number(btn.dataset.jump);
           roomState.questionState.eliminatedOptions = [];
           switchModTab('read');
-          persistModeratorData();
+          persistModeratorData(false);
         };
       });
       list.querySelectorAll('[data-edit]').forEach(btn => {
@@ -3582,15 +4271,20 @@
       });
       list.querySelectorAll('[data-qdel-yes]').forEach(btn => {
         btn.onclick = () => {
+          if (role !== 'tv' && !hasReceivedInitialState) {
+            showToast('Espera a conectar con la TV para editar');
+            return;
+          }
           const delId = btn.dataset.qdelYes;
           roomState.questions = roomState.questions.filter(q => q.id !== delId);
           roomState.questionState.usedIds = (roomState.questionState.usedIds || []).filter(id => id !== delId);
+          roomState.questionState.round1AskedIds = (roomState.questionState.round1AskedIds || []).filter(id => id !== delId);
           roomState.questionState.eliminatedOptions = [];
           if (roomState.questionState.currentIndex >= roomState.questions.length) {
             roomState.questionState.currentIndex = Math.max(0, roomState.questions.length - 1);
           }
           modDeleteConfirmId = null;
-          persistModeratorData();
+          persistModeratorData(true);
           showToast('Pregunta eliminada');
         };
       });
@@ -3694,6 +4388,10 @@
     }
 
     function saveModQuestion() {
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
       const qText = document.getElementById('modInpQText').value.trim();
       const category = document.getElementById('modInpQCategory').value.trim() || 'General';
       const difficulty = normalizeDifficulty(document.getElementById('modInpQDifficulty').value) || 'intermedio';
@@ -3721,10 +4419,14 @@
         showToast('Pregunta agregada');
       }
       resetModForm();
-      persistModeratorData();
+      persistModeratorData(true);
     }
 
     function sortQuestionsByDifficulty() {
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
       if (roomState.questions.length === 0) return;
       const currentId = roomState.questions[roomState.questionState.currentIndex]?.id || null;
       roomState.questions = roomState.questions
@@ -3737,11 +4439,15 @@
       } else {
         roomState.questionState.currentIndex = 0;
       }
-      persistModeratorData();
+      persistModeratorData(true);
       showToast('Preguntas ordenadas: Fácil → Intermedio → Difícil');
     }
 
     function runBulkImport() {
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
       const raw = document.getElementById('modImportTextarea').value || '';
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
       const feedback = document.getElementById('modImportFeedback');
@@ -3779,37 +4485,100 @@
 
       if (added > 0) {
         document.getElementById('modImportTextarea').value = '';
-        persistModeratorData();
+        persistModeratorData(true);
       }
       feedback.textContent = `Importadas: ${added}${skipped > 0 ? ` · Omitidas: ${skipped}` : ''}`;
       feedback.className = added > 0 ? 'text-xs font-semibold text-emerald-300' : 'text-xs font-semibold text-rose-400';
     }
 
+    function pushModNavHistory(idx) {
+      if (!Number.isInteger(idx) || idx < 0 || idx >= roomState.questions.length) return;
+      if (modNavHistory[modNavHistory.length - 1] !== idx) {
+        modNavHistory.push(idx);
+        if (modNavHistory.length > 50) modNavHistory.shift();
+      }
+    }
+
     function navigateModQuestion(delta) {
       if (roomState.questions.length === 0) return;
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
 
-      // Retroceder permite releer sin alterar contadores ni forzar cambio de ronda
+      // Retroceder usa primero el historial real y si está vacío navega el filtro actual
       if (delta < 0) {
+        while (modNavHistory.length > 0) {
+          const prevIdx = modNavHistory.pop();
+          if (Number.isInteger(prevIdx) && prevIdx >= 0 && prevIdx < roomState.questions.length) {
+            roomState.questionState.currentIndex = prevIdx;
+            roomState.questionState.eliminatedOptions = [];
+            persistModeratorData(false);
+            return;
+          }
+        }
         const indices = getFilteredReadIndices();
         if (indices.length === 0) return;
         let pos = indices.indexOf(roomState.questionState.currentIndex || 0);
         pos = pos === -1 ? 0 : (pos + delta + indices.length) % indices.length;
         roomState.questionState.currentIndex = indices[pos];
         roomState.questionState.eliminatedOptions = [];
-        persistModeratorData();
+        persistModeratorData(false);
         return;
       }
 
       // Avanzar respeta Ronda 1 (solo fáciles) y pasa a Ronda 2+ (aleatorio mixto)
-      advanceModQuestion('next');
+      advanceModQuestion();
+    }
+
+    function swapModQuestionFree() {
+      if (roomState.questions.length === 0) return;
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
+      const qs = roomState.questionState;
+      const curIdx = Math.min(Math.max(qs.currentIndex || 0, 0), roomState.questions.length - 1);
+      const prevQ = roomState.questions[curIdx];
+      const indices = getFilteredReadIndices();
+      if (indices.length === 0) return;
+
+      const usedSet = new Set(qs.usedIds || []);
+      let pool = indices.filter(i => !usedSet.has(roomState.questions[i].id));
+      if (pool.length === 0) pool = indices.slice();
+
+      if (prevQ && pool.length > 1) {
+        const withoutPrev = pool.filter(i => roomState.questions[i].id !== prevQ.id);
+        if (withoutPrev.length > 0) pool = withoutPrev;
+      }
+      if (prevQ && pool.length > 1 && modReadCategoryFilter === '__ALL__') {
+        const diffCat = pool.filter(i => (roomState.questions[i].category || 'General') !== (prevQ.category || 'General'));
+        if (diffCat.length > 0) pool = diffCat;
+      }
+
+      const nextIdx = pool[Math.floor(Math.random() * pool.length)];
+      if (nextIdx === curIdx && pool.length === 1) {
+        showToast('No hay otra pregunta disponible en este filtro');
+        return;
+      }
+
+      pushModNavHistory(curIdx);
+      qs.currentIndex = nextIdx;
+      qs.eliminatedOptions = [];
+      persistModeratorData(false);
+      showToast('Pregunta cambiada sin contar turno');
     }
 
     function pickRandomModQuestion() {
       if (roomState.questions.length === 0) return;
-      advanceModQuestion('random');
+      advanceModQuestion();
     }
 
-    function advanceModQuestion(mode) {
+    function advanceModQuestion() {
+      if (role !== 'tv' && !hasReceivedInitialState) {
+        showToast('Espera a conectar con la TV para editar');
+        return;
+      }
       const qs = roomState.questionState;
       const totalQ = roomState.questions.length;
       if (totalQ === 0) return;
@@ -3841,7 +4610,7 @@
       const useMixedRandom = !getRoundStatus().isRound1;
       const indices = getFilteredReadIndices({ forceAllDifficulties: justEnteredMixed });
       if (indices.length === 0) {
-        persistModeratorData();
+        persistModeratorData(false);
         return;
       }
 
@@ -3854,6 +4623,8 @@
         const withoutPrev = pool.filter(i => roomState.questions[i].id !== prevQ.id);
         if (withoutPrev.length > 0) pool = withoutPrev;
       }
+
+      pushModNavHistory(curIdx);
 
       if (useMixedRandom) {
         // Ronda 2+: siempre aleatorio mezclando fácil, intermedio, difícil y cualquier categoría
@@ -3870,16 +4641,14 @@
           const diffCat = pool.filter(i => (roomState.questions[i].category || 'General') !== (prevQ.category || 'General'));
           if (diffCat.length > 0) variedPool = diffCat;
         }
-        qs.currentIndex = mode === 'random'
-          ? variedPool[Math.floor(Math.random() * variedPool.length)]
-          : variedPool[Math.floor(Math.random() * variedPool.length)];
+        qs.currentIndex = variedPool[Math.floor(Math.random() * variedPool.length)];
         if (pending.length === 0) {
           showToast('Ya salieron todas las fáciles; repitiendo al azar');
         }
       }
 
       qs.eliminatedOptions = [];
-      persistModeratorData();
+      persistModeratorData(false);
     }
 
     function toggleModCurrentUsed() {
@@ -3923,7 +4692,7 @@
       else if (role === 'moderator') renderModeratorView();
     }
 
-    async function enterMode(targetRole, code, showQrInitially = false) {
+    async function enterMode(targetRole, code, showQrInitially = false, forceNewState = false) {
       const clean = sanitizeCode(code);
       if (clean.length !== 4) {
         showToast('El código debe tener 4 caracteres');
@@ -3937,14 +4706,17 @@
 
       if (role === 'tv') {
         hasLoadedInitialTvSnapshot = false;
+        hidingPlayerIds.clear();
         qrEverClosedForConnect = false;
         qrTargetRole = 'control';
         qrVisibleManual = showQrInitially;
         showView('tvView');
         renderTvView();
-        await subscribeRoom(roomCode, showQrInitially);
+        await subscribeRoom(roomCode, forceNewState);
       } else if (role === 'moderator') {
         hasLoadedInitialModSnapshot = false;
+        modNavHistory = [];
+        modLastResetEpoch = 0;
         switchModTab('read');
         showView('moderatorView');
         renderModeratorView();
@@ -3959,13 +4731,23 @@
     }
 
     function exitToHome() {
+      releaseTvWakeLock();
       cleanupPeer();
       if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; }
       if (broadcastChannel) { try { broadcastChannel.close(); } catch {} broadcastChannel = null; }
       role = null;
       roomCode = '';
+      hasReceivedInitialState = false;
+      hasLoadedInitialTvSnapshot = false;
+      hasLoadedInitialModSnapshot = false;
+      lastSeenEventId = null;
+      hidingPlayerIds.clear();
+      modNavHistory = [];
+      modLastResetEpoch = 0;
       qrVisibleManual = false;
       qrRenderedForUrl = null;
+      updateCtrlSyncGuard();
+      updateAudioUnlockBanner();
       safeUpdateUrlParams(null);
       showView('homeView');
     }
@@ -3979,7 +4761,7 @@
       // ---- Inicio ----
       document.getElementById('btnCreateTvRoom').onclick = () => {
         initAudioContext();
-        enterMode('tv', generateRoomCode(), true);
+        enterMode('tv', generateRoomCode(), true, true);
       };
       document.getElementById('inputTvJoinRoom').oninput = (e) => {
         e.target.value = sanitizeCode(e.target.value);
@@ -3994,7 +4776,7 @@
           return;
         }
         initAudioContext();
-        enterMode('tv', c, false);
+        enterMode('tv', c, false, false);
       };
 
       document.getElementById('inputControlRoom').oninput = (e) => {
@@ -4028,11 +4810,46 @@
       };
 
       // ---- TV ----
+      document.getElementById('tvAudioUnlockHint').onclick = () => {
+        initAudioContext();
+        updateAudioUnlockBanner();
+      };
+
+      if (!audioUnlockBound) {
+        audioUnlockBound = true;
+        const unlockOnce = () => {
+          if (role !== 'tv') return;
+          initAudioContext();
+          updateAudioUnlockBanner();
+        };
+        document.addEventListener('pointerdown', unlockOnce, { passive: true });
+        document.addEventListener('keydown', unlockOnce, { passive: true });
+      }
+
+      if (!globalNetListenersBound) {
+        globalNetListenersBound = true;
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && role === 'tv') {
+            requestTvWakeLock();
+          }
+        });
+        window.addEventListener('online', () => {
+          if (roomCode) reconnectPeerNow(false);
+        });
+        window.addEventListener('offline', () => {
+          if (roomCode && role !== 'tv') {
+            peerStatusText = 'Sin conexión a internet...';
+            updateConnectionIndicators();
+          }
+        });
+      }
+
       document.getElementById('btnTvSound').onclick = () => {
         initAudioContext();
         roomState.settings.soundEnabled = !roomState.settings.soundEnabled;
         if (roomState.settings.soundEnabled) sfx.ok();
-        persistState(roomState);
+        updateAudioUnlockBanner();
+        persistState(roomState, null, ['settings']);
         showToast(roomState.settings.soundEnabled ? 'Sonido activado en TV' : 'TV silenciada');
       };
       document.getElementById('btnTvShowQr').onclick = () => {
@@ -4046,7 +4863,7 @@
         qrEverClosedForConnect = true;
         if (roomState.settings.showQrOnTv) {
           roomState.settings.showQrOnTv = false;
-          persistState(roomState);
+          persistState(roomState, null, ['settings']);
         } else {
           renderQrIfNeeded();
         }
@@ -4129,7 +4946,8 @@
         inp.value = '';
         newPlayerColor = PLAYER_COLORS[roomState.players.length % PLAYER_COLORS.length];
         activePlayerId = newId;
-        persistState(roomState);
+        roomState.activePlayerId = newId;
+        persistState(roomState, null, ['players', 'activePlayerId']);
         showToast(`Agregado: ${name} (${roomState.players.length}/${MAX_PLAYERS})`);
       };
 
@@ -4163,7 +4981,7 @@
         roomState.activePlayerId = activePlayerId;
         document.getElementById('inpBulkPlayers').value = '';
         document.getElementById('ctrlBulkPlayersBox').classList.add('hidden');
-        persistState(roomState);
+        persistState(roomState, null, ['players', 'activePlayerId']);
         const skipped = names.length - toAdd.length;
         showToast(skipped > 0
           ? `Agregados ${toAdd.length} (máximo ${MAX_PLAYERS}; ${skipped} omitidos)`
@@ -4174,44 +4992,44 @@
 
       document.getElementById('inpSetTitle').onchange = (e) => {
         roomState.settings.title = e.target.value.trim() || 'Tablero de Preguntas';
-        persistState(roomState);
+        persistState(roomState, null, ['settings']);
       };
       document.getElementById('inpSetMaxLives').onchange = (e) => {
         const v = Math.max(1, Math.min(10, parseInt(e.target.value, 10) || 3));
         roomState.settings.maxLives = v;
         roomState.players.forEach(p => { if (p.lives > v) p.lives = v; });
-        persistState(roomState);
+        persistState(roomState, null, ['settings', 'players']);
       };
       document.getElementById('inpSetGoal').onchange = (e) => {
         roomState.settings.goalCorrect = Math.max(1, Math.min(15, parseInt(e.target.value, 10) || 5));
-        persistState(roomState);
+        persistState(roomState, null, ['settings']);
       };
       document.getElementById('selSetLlBehavior').onchange = (e) => {
         roomState.settings.lifelineBehavior = e.target.value;
-        persistState(roomState);
+        persistState(roomState, null, ['settings']);
       };
       document.getElementById('chkSetShowTitle').onchange = (e) => {
         roomState.settings.showTitle = e.target.checked;
-        persistState(roomState);
+        persistState(roomState, null, ['settings']);
       };
       document.getElementById('chkSetWrongLife').onchange = (e) => {
         roomState.settings.wrongRemovesLife = e.target.checked;
-        persistState(roomState);
+        persistState(roomState, null, ['settings']);
       };
       document.getElementById('chkSetSound').onchange = (e) => {
         roomState.settings.soundEnabled = e.target.checked;
-        persistState(roomState);
+        persistState(roomState, null, ['settings']);
       };
       document.getElementById('btnAddLifeline').onclick = () => {
         if (roomState.lifelines.length >= 6) { showToast('Máximo 6 comodines'); return; }
         pushHistory();
         roomState.lifelines.push({ id: genId('ll'), label: `Comodín ${roomState.lifelines.length + 1}`, icon: 'star' });
-        persistState(roomState);
+        persistState(roomState, null, ['lifelines']);
       };
 
-      document.getElementById('btnTvRemoteQr').onclick = () => persistState(roomState, { type: 'show_qr' });
-      document.getElementById('btnTvRemoteSound').onclick = () => persistState(roomState, { type: 'test_sound' });
-      document.getElementById('btnTvRemoteConfetti').onclick = () => persistState(roomState, { type: 'confetti' });
+      document.getElementById('btnTvRemoteQr').onclick = () => persistState(roomState, { type: 'show_qr' }, []);
+      document.getElementById('btnTvRemoteSound').onclick = () => persistState(roomState, { type: 'test_sound' }, []);
+      document.getElementById('btnTvRemoteConfetti').onclick = () => persistState(roomState, { type: 'confetti' }, []);
 
       document.getElementById('btnCopyControlUrl').onclick = () => copyText(buildRoomUrl('control', roomCode));
       document.getElementById('btnCopyTvUrl').onclick = () => copyText(buildRoomUrl('tv', roomCode));
@@ -4234,10 +5052,17 @@
         });
         activePlayerId = roomState.players[0]?.id || null;
         roomState.activePlayerId = activePlayerId;
+        roomState.resetEpoch = (roomState.resetEpoch || 0) + 1;
         document.getElementById('ctrlResetConfirm').classList.add('hidden');
         document.getElementById('btnCtrlResetAsk').classList.remove('hidden');
-        persistState(roomState, { type: 'reset_round' });
+        persistState(roomState, { type: 'reset_round' }, ['players', 'activePlayerId', 'resetEpoch']);
         showToast('Marcador reiniciado · Ronda 1 (solo fáciles)');
+      };
+      document.getElementById('btnCtrlReconnect').onclick = () => reconnectPeerNow(true);
+      document.getElementById('btnCtrlBannerReconnect').onclick = () => reconnectPeerNow(true);
+      document.getElementById('btnCtrlClearLocalBackup').onclick = () => {
+        clearLocalRoom(roomCode);
+        showToast('Respaldo local borrado en este dispositivo');
       };
       document.getElementById('btnCtrlExitSettings').onclick = exitToHome;
 
@@ -4264,13 +5089,17 @@
         persistModeratorData();
       };
       document.getElementById('btnModRoundAction').onclick = () => {
+        if (role !== 'tv' && !hasReceivedInitialState) {
+          showToast('Espera a conectar con la TV para editar');
+          return;
+        }
         const status = getRoundStatus();
         if (status.isRound1) {
           roomState.questionState.currentRound = 2;
           roomState.questionState.roundMode = 'mixed';
           modReadCategoryFilter = '__ALL__';
           modReadDifficultyFilter = '__ALL__';
-          advanceModQuestion('random');
+          advanceModQuestion();
           showToast('Ronda 2+: preguntas aleatorias de todo');
         } else {
           roomState.questionState.currentRound = 1;
@@ -4311,6 +5140,7 @@
         modRevealAnswer = !modRevealAnswer;
         renderModReadTab(new Set(roomState.questionState.usedIds || []), roomState.questions.length, (roomState.questionState.usedIds || []).length);
       };
+      document.getElementById('btnModSwapFree').onclick = swapModQuestionFree;
       document.getElementById('btnModSimulate5050').onclick = toggleModSimulate5050;
       document.getElementById('btnModToggleUsed').onclick = toggleModCurrentUsed;
       document.getElementById('btnModPrev').onclick = () => navigateModQuestion(-1);
@@ -4331,14 +5161,20 @@
         document.getElementById('btnModResetUsedAsk').classList.remove('hidden');
       };
       document.getElementById('btnModResetUsedYes').onclick = () => {
+        if (role !== 'tv' && !hasReceivedInitialState) {
+          showToast('Espera a conectar con la TV para editar');
+          return;
+        }
         roomState.questionState.usedIds = [];
         roomState.questionState.round1AskedIds = [];
+        roomState.questionState.eliminatedOptions = [];
         roomState.questionState.currentRound = 1;
         roomState.questionState.roundMode = 'auto';
+        modNavHistory = [];
         document.getElementById('modResetUsedConfirm').classList.add('hidden');
         document.getElementById('btnModResetUsedAsk').classList.remove('hidden');
         pickFreshEasyQuestion();
-        persistModeratorData();
+        persistModeratorData(false);
         showToast('Preguntas desmarcadas · Ronda 1 lista');
       };
 
@@ -4351,12 +5187,18 @@
         document.getElementById('btnModRestoreAsk').classList.remove('hidden');
       };
       document.getElementById('btnModRestoreYes').onclick = () => {
+        if (role !== 'tv' && !hasReceivedInitialState) {
+          showToast('Espera a conectar con la TV para editar');
+          return;
+        }
         roomState.questions = createDefaultQuestions();
         roomState.questionState = { currentIndex: 0, usedIds: [], eliminatedOptions: [], currentRound: 1, roundMode: 'auto', round1AskedIds: [] };
+        modNavHistory = [];
         document.getElementById('modRestoreConfirm').classList.add('hidden');
         document.getElementById('btnModRestoreAsk').classList.remove('hidden');
         resetModForm();
-        persistModeratorData();
+        pickFreshEasyQuestion();
+        persistModeratorData(true);
         showToast('182 preguntas restauradas · Ronda 1 (solo fáciles)');
       };
 
@@ -4372,6 +5214,8 @@
       document.getElementById('btnModCopyModUrl').onclick = () => copyText(buildRoomUrl('moderator', roomCode));
       document.getElementById('btnModCopyCtrlUrl').onclick = () => copyText(buildRoomUrl('control', roomCode));
       document.getElementById('btnModCopyTvUrl').onclick = () => copyText(buildRoomUrl('tv', roomCode));
+      document.getElementById('btnModReconnect').onclick = () => reconnectPeerNow(true);
+      document.getElementById('btnModBannerReconnect').onclick = () => reconnectPeerNow(true);
       document.getElementById('btnModExitRoom').onclick = exitToHome;
     }
 
@@ -4389,10 +5233,10 @@
       } catch {}
 
       if ((urlRole === 'tv' || urlRole === 'control' || urlRole === 'moderator') && urlRoom.length === 4) {
-        await enterMode(urlRole, urlRoom, urlRole === 'tv');
+        await enterMode(urlRole, urlRoom, urlRole === 'tv', false);
       } else if (urlRole === 'tv') {
         initAudioContext();
-        await enterMode('tv', generateRoomCode(), true);
+        await enterMode('tv', generateRoomCode(), true, true);
       } else {
         showView('homeView');
         if (urlRole === 'control') document.getElementById('inputControlRoom')?.focus();
